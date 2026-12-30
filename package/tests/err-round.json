@@ -1,0 +1,25 @@
+{
+  "entry": "hexagon",
+  "design": "collar.sc",
+  "params": {
+    "make": "cut",
+    "af": 16,
+    "full_length": true,
+    "length": 5,
+    "chamfer": "front",
+    "angle": 15,
+    "step": 0.2,
+    "corner_radius": 8,
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 4
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "less than half the wrench size"
+  }
+}

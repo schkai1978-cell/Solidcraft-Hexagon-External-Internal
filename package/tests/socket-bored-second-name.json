@@ -1,0 +1,32 @@
+{
+  "entry": "socket",
+  "design": "bored.sc",
+  "params": {
+    "clearance": 0.1,
+    "countersink": true,
+    "countersink_angle": 90,
+    "step": 0.2,
+    "bottom": "flat",
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 1
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 5468.105091802843
+      }
+    },
+    "reply": {
+      "result": {
+        "wrench_size": 10,
+        "name": "Hex socket 10 mm (2)"
+      }
+    }
+  }
+}

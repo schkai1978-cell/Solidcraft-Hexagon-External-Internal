@@ -1,0 +1,33 @@
+{
+  "entry": "hexagon",
+  "design": "pin.sc",
+  "params": {
+    "make": "add",
+    "af": 16,
+    "full_length": true,
+    "length": 5,
+    "chamfer": "front",
+    "angle": 15,
+    "step": 0.2,
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 1
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 8566.358265826533
+      }
+    },
+    "reply": {
+      "result": {
+        "name": "Hexagon 16 mm (2)"
+      }
+    }
+  }
+}

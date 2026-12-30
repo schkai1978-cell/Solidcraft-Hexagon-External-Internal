@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "external-hex",
+  "name": "External and Internal Hexagon",
+  "kind": "plugin",
+  "version": "0.4.0",
+  "licence": "MIT",
+  "min_app_version": "0.78.0",
+  "summary": "External hexagon with chamfers and edge radius, and hex socket with countersink and drill point. Suggests the wrench size from the picked cylinder.",
+  "category": "generators",
+  "tags": ["hexagon", "wrench-size", "hex-socket", "machining", "turning"],
+  "permissions": ["commands:document", "commands:model", "commands:inspect", "commands:sketch", "commands:solid"],
+  "files": [
+    { "asset": "external-hex.zip", "role": "package" },
+    { "path": "docs/external-hex.png", "role": "image" },
+    { "path": "docs/internal-hex.png", "role": "image" }
+  ]
+}

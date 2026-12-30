@@ -1,0 +1,28 @@
+{
+  "entry": "socket",
+  "design": "skew.sc",
+  "params": {
+    "clearance": 0.1,
+    "countersink": true,
+    "countersink_angle": 90,
+    "step": 0.2,
+    "bottom": "flat",
+    "af": 8,
+    "depth": 9,
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 2
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 7116.780427728327
+      }
+    }
+  }
+}

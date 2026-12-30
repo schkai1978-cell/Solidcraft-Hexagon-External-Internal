@@ -1,0 +1,33 @@
+{
+  "entry": "socket",
+  "design": "screw.sc",
+  "params": {
+    "clearance": 0.1,
+    "countersink": true,
+    "countersink_angle": 90,
+    "step": 0.2,
+    "bottom": "flat",
+    "af": 5,
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 4
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 1997.538062475767
+      }
+    },
+    "reply": {
+      "result": {
+        "wrench_size": 5,
+        "depth": 3
+      }
+    }
+  }
+}

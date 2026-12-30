@@ -1,0 +1,61 @@
+{
+  "id": "external-hex",
+  "name": "External and Internal Hexagon",
+  "version": "0.4.0",
+  "updates": {"github": "schkai1978-cell/Solidcraft-Hexagon-External-Internal"},
+  "description": "External hexagon with conical chamfers (cut from a cylinder, added to a face or as a new body), and internal hexagon (socket) with countersink and drill point. The wrench size is suggested from the picked cylinder.",
+  "capabilities": ["commands@0.2", "dialog@0.1"],
+  "runtime": {
+    "module": "external-hex.wasm",
+    "commands": ["document.inspect", "model.faces", "model.edges", "model.select", "inspect.classify_points", "sketch.create", "sketch.line", "sketch.arc.three_point", "sketch.circle.center", "sketch.finish", "solid.extrude", "solid.revolve"],
+    "entries": [{
+      "name": "hexagon",
+      "effect": "edit",
+      "dialog_hook": true,
+      "input_schema": {
+        "type": "object",
+        "x-solidcraft-icon": "icons/hexagon.svg",
+        "x-solidcraft-field-order": "declared",
+        "x-solidcraft-submit-label": "Create hexagon",
+        "required": ["make", "face", "af", "full_length", "length", "chamfer", "angle", "step"],
+        "properties": {
+          "make": {"type": "string", "title": "Hexagon type", "default": "cut", "oneOf": [{"const": "cut", "title": "Cut from a cylinder"}, {"const": "add", "title": "Add to a face"}, {"const": "new", "title": "New body at the origin"}]},
+          "face": {"type": "array", "title": "End face", "description": "Cut from a cylinder: the end face of the cylinder, which becomes the front of the hexagon. Add to a face: the face the hexagon stands on; its free end is the front.", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}, "x-solidcraft-visible-when": {"field": "make", "in": ["cut", "add"]}},
+          "af": {"type": "number", "title": "Wrench size", "description": "Width across flats. When you pick the end face of a cylinder, the largest size in whole mm that fits into it with its corners is filled in. A size you type stays.", "unit": "mm", "default": 16, "exclusiveMinimum": 0},
+          "full_length": {"type": "boolean", "title": "Whole cylinder length", "default": true, "x-solidcraft-visible-when": {"field": "make", "eq": "cut"}},
+          "length": {"type": "number", "title": "Hexagon length", "description": "Length of the hexagon along its axis", "unit": "mm", "default": 5, "exclusiveMinimum": 0, "x-solidcraft-visible-when": {"any": [{"field": "make", "in": ["add", "new"]}, {"field": "full_length", "eq": false}]}},
+          "corner_radius": {"type": "number", "title": "Edge radius", "description": "Rounds the six long edges between the flats. 0 leaves them sharp.", "unit": "mm", "default": 0, "minimum": 0},
+          "chamfer": {"type": "string", "title": "Chamfered ends", "default": "front", "oneOf": [{"const": "front", "title": "Front end"}, {"const": "back", "title": "Back end"}, {"const": "both", "title": "Both ends"}, {"const": "none", "title": "No chamfer"}]},
+          "angle": {"type": "number", "title": "Chamfer angle", "description": "Measured from the end face", "unit": "°", "default": 25, "minimum": 1, "maximum": 80, "x-solidcraft-visible-when": {"field": "chamfer", "in": ["front", "back", "both"]}},
+          "step": {"type": "number", "title": "Step inside the flats", "description": "How far inside the flats the chamfer meets the end face, per side: 0.2 with wrench size 16 gives a circle of Ø 15.6", "unit": "mm", "default": 0.2, "minimum": 0, "x-solidcraft-visible-when": {"field": "chamfer", "in": ["front", "back", "both"]}},
+          "rotation": {"type": "number", "title": "Rotation angle", "description": "Turns the hexagon about its axis. At 0 a flat faces along X (along Y if the axis is X).", "unit": "°", "default": 0}
+        }
+      },
+      "slots": [{"kind": "ribbon", "name": "Model", "label": "External Hex"}]
+    }, {
+      "name": "socket",
+      "effect": "edit",
+      "dialog_hook": true,
+      "input_schema": {
+        "type": "object",
+        "x-solidcraft-icon": "icons/socket.svg",
+        "x-solidcraft-field-order": "declared",
+        "x-solidcraft-submit-label": "Create socket",
+        "required": ["face", "af", "depth", "clearance", "countersink", "countersink_angle", "step", "bottom"],
+        "properties": {
+          "face": {"type": "array", "title": "End face", "description": "The planar face the socket is sunk into, on the axis of its cylinder or else in its middle.", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+          "af": {"type": "number", "title": "Wrench size", "description": "Size of the hex key. When you pick the end face of a cylinder, the size of the cap screw (ISO 4762) with this head diameter, or the next smaller one, is filled in. A size you type stays.", "unit": "mm", "exclusiveMinimum": 0},
+          "depth": {"type": "number", "title": "Depth of the socket", "description": "Depth of the hexagon, without the drill point. The usual depth for the wrench size is filled in.", "unit": "mm", "exclusiveMinimum": 0},
+          "clearance": {"type": "number", "title": "Key clearance", "description": "Added to the wrench size, so that the key fits: 0.1 with wrench size 6 gives 6.1 across the flats. Use more for 3D printing.", "unit": "mm", "default": 0.1, "minimum": 0},
+          "countersink": {"type": "boolean", "title": "Countersunk mouth", "default": true},
+          "countersink_angle": {"type": "number", "title": "Angle of the countersink", "description": "Included angle of the cone", "unit": "°", "default": 90, "minimum": 30, "maximum": 150, "x-solidcraft-visible-when": {"field": "countersink", "eq": true}},
+          "step": {"type": "number", "title": "Step outside the corners", "description": "How far outside the corners the countersink meets the face, per side", "unit": "mm", "default": 0.2, "minimum": 0, "x-solidcraft-visible-when": {"field": "countersink", "eq": true}},
+          "bottom": {"type": "string", "title": "Socket bottom", "default": "flat", "oneOf": [{"const": "flat", "title": "Flat bottom"}, {"const": "drill", "title": "Drill point (120°)"}]},
+          "rotation": {"type": "number", "title": "Rotation angle", "description": "Turns the socket about its axis. At 0 a flat faces along X (along Y if the axis is X).", "unit": "°", "default": 0}
+        }
+      },
+      "slots": [{"kind": "ribbon", "name": "Model", "label": "Internal Hex"}]
+    }],
+    "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
+  }
+}

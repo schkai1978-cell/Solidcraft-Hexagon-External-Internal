@@ -1,0 +1,26 @@
+{
+  "entry": "socket",
+  "design": "screw.sc",
+  "params": {
+    "clearance": 0.1,
+    "countersink": true,
+    "countersink_angle": 120,
+    "step": 0.5,
+    "bottom": "drill",
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 4
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 1916.7718018951034
+      }
+    }
+  }
+}

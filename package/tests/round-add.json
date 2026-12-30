@@ -1,0 +1,29 @@
+{
+  "entry": "hexagon",
+  "design": "collar.sc",
+  "params": {
+    "make": "add",
+    "af": 24,
+    "full_length": true,
+    "length": 10,
+    "chamfer": "front",
+    "angle": 25,
+    "step": 0.2,
+    "corner_radius": 3,
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 4
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 7300.627790714285
+      }
+    }
+  }
+}

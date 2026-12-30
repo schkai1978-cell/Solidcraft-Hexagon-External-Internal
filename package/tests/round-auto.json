@@ -1,0 +1,33 @@
+{
+  "entry": "hexagon",
+  "design": "d15.sc",
+  "params": {
+    "make": "cut",
+    "full_length": true,
+    "length": 5,
+    "chamfer": "front",
+    "angle": 25,
+    "step": 0.2,
+    "corner_radius": 5,
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 1
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 1615.2117630619691
+      }
+    },
+    "reply": {
+      "result": {
+        "wrench_size": 14
+      }
+    }
+  }
+}

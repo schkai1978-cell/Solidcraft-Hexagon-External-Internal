@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Internal hexagon</title>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="currentColor" stroke-width="2.55"/>
+  <path d="M 32 15.5 L 46.3 23.75 L 46.3 40.25 L 32 48.5 L 17.7 40.25 L 17.7 23.75 Z" fill="none" stroke="#c06f00" stroke-width="2.55" stroke-linejoin="round"/>
+</svg>

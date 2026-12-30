@@ -1,0 +1,32 @@
+{
+  "entry": "hexagon",
+  "design": "collar.sc",
+  "params": {
+    "make": "cut",
+    "full_length": true,
+    "length": 5,
+    "chamfer": "front",
+    "angle": 15,
+    "step": 0.2,
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 0
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 2032.7970445253059
+      }
+    },
+    "reply": {
+      "result": {
+        "wrench_size": 17
+      }
+    }
+  }
+}

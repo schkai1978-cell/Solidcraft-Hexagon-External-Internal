@@ -1,0 +1,24 @@
+{
+  "entry": "socket",
+  "design": "screw.sc",
+  "params": {
+    "clearance": 0.1,
+    "countersink": true,
+    "countersink_angle": 90,
+    "step": 0.2,
+    "bottom": "flat",
+    "af": 11,
+    "depth": 4,
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 4
+      }
+    ]
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "does not fit"
+  }
+}

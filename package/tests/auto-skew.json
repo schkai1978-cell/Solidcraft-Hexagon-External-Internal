@@ -1,0 +1,32 @@
+{
+  "entry": "hexagon",
+  "design": "skew.sc",
+  "params": {
+    "make": "cut",
+    "full_length": true,
+    "length": 5,
+    "chamfer": "front",
+    "angle": 15,
+    "step": 0.2,
+    "face": [
+      {
+        "kind": "face",
+        "body": "Body1",
+        "index": 1
+      }
+    ]
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 5842.748690213706
+      }
+    },
+    "reply": {
+      "result": {
+        "wrench_size": 15
+      }
+    }
+  }
+}

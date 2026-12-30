@@ -1,0 +1,21 @@
+{
+  "entry": "hexagon",
+  "params": {
+    "make": "new",
+    "af": 13,
+    "full_length": true,
+    "length": 8,
+    "chamfer": "both",
+    "angle": 25,
+    "step": 0.2,
+    "corner_radius": 0.2
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 1163.629396256691
+      }
+    }
+  }
+}
