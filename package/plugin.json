@@ -1,7 +1,7 @@
 {
   "id": "external-hex",
   "name": "External and Internal Hexagon",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "updates": {"github": "schkai1978-cell/Solidcraft-Hexagon-External-Internal"},
   "description": "External hexagon with conical chamfers (cut from a cylinder, added to a face or as a new body), and internal hexagon (socket) with countersink and drill point. The wrench size is suggested from the picked cylinder.",
   "capabilities": ["commands@0.2", "dialog@0.1"],
